@@ -1,0 +1,38 @@
+---
+- name: installing java, git, maven and jenkins on a jenkins group or server
+  hosts: jenkins
+  tasks:
+    - name: installing git
+      apt:
+        name: git
+        state: present
+        update_cache: yes
+    - name: installing maven
+      apt:
+        name: maven
+        state: present
+    - name: installing java
+      apt:
+        name: openjdk-21-jdk
+        state: present
+    - name: installing jenkins
+      get_url:
+        url: https://get.jenkins.io/war-stable/2.555.1/jenkins.war
+        dest: /tmp
+- name: installing tomcat10 and tomcat10-admin in qa and prod servers
+  hosts: liveserver
+  tasks:
+    - name: installing tomcat20
+      apt:
+        name: tomcat10
+        state: present
+        update_cache: yes
+    - name: installing tomcat10-admin
+      apt:
+        name: tomcat10-admin
+        state: present
+        update_cache: yes
+...
+
+
+

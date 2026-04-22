@@ -1,0 +1,36 @@
+---
+- name: configure tomcat
+  hosts: all
+  tasks:
+    - name: install tomcat10
+      apt:
+        name: tomcat10
+        state: present
+        update_cache: yes
+    - name: install tomcat10-admin
+      apt:
+        name: tomcat10-admin
+        state: present
+    - name: copy customized tomcat-user.xml file
+      copy:
+        src: tomcat-users.xml
+        dest: /etc/tomcat10
+    - name: change the port of tomcat from 8080 to 1234
+      replace:
+        regexp: 8080
+        replace: 1234
+        path: /etc/tomcat10/server.xml
+    - name: restart tomcat
+      service:
+        name: tomcat10
+        state: restarted
+    - name: pause for 35 sec
+      pause:
+        seconds: 35
+    - name: check the tomcat on server 1
+      uri:
+        url: http://54.193.181.163
+    - name: check the apache response on server1
+      uri:
+        url: http://13.52.218.190
+        status_code: 200

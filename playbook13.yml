@@ -1,0 +1,15 @@
+---
+- name: implementing playbook scope variables
+  hosts: all
+  vars:
+    a: tomcat10
+    b: present
+    c: yes
+  tasks:
+  - name: install or unistall s/w applications
+    apt:
+      name: "{{a}}"
+      state: "{{b}}"
+      update_cache: "{{c}}"
+...
+

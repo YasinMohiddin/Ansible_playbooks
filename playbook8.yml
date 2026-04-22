@@ -1,0 +1,27 @@
+---
+- name: configure apache2
+  hosts: all
+  tasks: 
+  - name: install apache
+    apt:
+      name: apache2
+      state: present
+      update_cache: yes
+  - name: edit the index.html file
+    copy:
+      content: "Welcome to Devops aura 2026 Designed by Shaik Yasin Mohiddin"
+      dest: /var/www/html/index.html
+  - name: restart apache2
+    service:
+      name: apache2
+      state: restarted
+  - name: check the apache response on server1
+    uri:
+      url: http://13.52.218.190
+      status_code: 200
+  - name: check the apache response on server2 
+    uri:
+      url: http://54.193.181.163
+      status_code: 200
+
+...

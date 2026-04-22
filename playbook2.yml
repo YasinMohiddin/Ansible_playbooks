@@ -1,0 +1,10 @@
+---
+- name: install java on all server
+  hosts: all
+  tasks:
+    - name: install java
+      apt:
+        name: openjdk-21-jdk
+        state: present
+        update-cache: yes
+...

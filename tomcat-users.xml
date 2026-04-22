@@ -1,0 +1,3 @@
+<tomcat-users>
+	<user username="yasin" password="yasin" roles="manager-scripts"/>
+</tomcat-users>

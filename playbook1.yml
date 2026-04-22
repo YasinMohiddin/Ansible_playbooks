@@ -1,0 +1,13 @@
+---
+- name: create user on all servers
+  hosts: all
+  tasks:
+    - name: user  creation
+      user:
+        name: yasin-sk
+        password: yasin-sk
+        home: /home/yasin-sk
+        comment: "a super user"
+        uid: 6699
+        shell: /bin/bash
+...

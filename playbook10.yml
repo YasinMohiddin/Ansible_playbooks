@@ -1,0 +1,16 @@
+---
+- name: fetch the file from server2
+  hosts: 172.31.14.36
+  tasks:
+    - name: fetch the file1
+      fetch:
+        src: file1
+        dest: /tmp
+- name: copy the file1 from controller
+  hosts: 172.31.9.207
+  tasks:
+    - name: copying file from controller
+      copy:
+        src: /tmp/172.31.14.36/file1
+        dest: /home/ubuntu/file1
+... 

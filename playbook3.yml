@@ -1,0 +1,13 @@
+---
+- name: create files on all servers
+  hosts: all
+  tasks:
+    - name: file creation
+      file:
+        name: /tmp/file100
+        state: touch
+        owner: yasin-sk
+        group: root
+        mode: 770
+...
+

@@ -1,0 +1,11 @@
+---
+- name: file creation 
+  hosts: jenkins
+  tasks:
+   - name: file creation
+     file:
+       name: "{{a}}"
+       state: "{{b}}"
+       owner: "{{c}}"
+       group: "{{d}}"
+...

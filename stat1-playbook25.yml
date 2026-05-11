@@ -1,0 +1,12 @@
+---
+- name: check the f1 folder is present if not create a file f1
+  hosts: all
+  tasks:
+    - name: capture info about f1 folder
+      stat:
+        path: /home/ubuntu/f1
+      register: a
+    - name: display output of the about module
+      debug:
+        var: a 
+

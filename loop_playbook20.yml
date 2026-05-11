@@ -1,0 +1,36 @@
+---
+- name: configure tomcat using loop
+  hosts: all
+  tasks:
+    - name: install tomcat10 & tomcat10-admin
+      apt:
+        name: "{{item.a}}"
+        state: "{{item.b}}"
+        update_cache: "{{item.c}}"
+      with_items:
+        - {a: tomcat10, b: present, c: yes}
+        - {a: tomcat10-admin, b: present, c: no}
+    - name: copy customized tomcat-user.xml file
+      copy:
+        src: tomcat-users.xml
+        dest: /etc/tomcat10
+    - name: change the port of tomcat from 8080 to 1122
+      replace: 
+        regexp: 8080
+        replace: 1122
+        path: /etc/tomcat10/server.xml
+    - name: restart tomcat
+      service:
+        name: tomcat10
+        state: restarted
+    - name: pause for 1 min
+      pause:
+        seconds: 35
+    - name: check the tomcat response from all the servers
+      uri:
+        url: "{{item}}"
+        status_code: 200
+      with_items:
+        - http://52.53.195.252
+        - http://172.31.9.207
+

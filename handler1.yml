@@ -1,0 +1,21 @@
+---
+- name: implementing handlers
+  hosts: all
+  become: true
+  tasks:
+    - name: install apache2
+      apt:
+        name: apache2
+        state: present
+        update_cache: yes
+    - name: edit the index.html file
+      copy:
+        context: "hi yasin welcome to devops community"
+        dest: /var/www/html/index.html
+        notify: restart apache2
+    - name: restart apache2
+      service:
+        name: apache2
+        state: restarted
+
+

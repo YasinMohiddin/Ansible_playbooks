@@ -1,12 +1,19 @@
 ---
-- name: check the f1 folder is present if not create a file f1
+- name: check and create f1
   hosts: all
   tasks:
-    - name: capture info about f1 folder
+
+    - name: check f1 exists
       stat:
         path: /home/ubuntu/f1
       register: a
-    - name: display output of the about module
-      debug:
-        var: a 
 
+    - name: debug output
+      debug:
+        var: a
+
+    - name: create f1 file if not present
+      file:
+        path: /home/ubuntu/f1
+        state: touch
+      when: not a.stat.exists

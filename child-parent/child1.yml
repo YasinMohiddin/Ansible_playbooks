@@ -1,0 +1,10 @@
+---
+- name: copy passwd file
+  copy:
+    # parent playbook filename: parent1.yml
+    src: /etc/passwd
+    dest: /tmp
+      
+      #// we can not call the child playbook without parent playbook
+      #in this file we are working with child and parent playbook 
+  

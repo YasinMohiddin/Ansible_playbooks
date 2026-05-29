@@ -1,0 +1,7 @@
+---
+- name: calling child1 playbook
+  hosts: all
+  become: true
+  tasks:
+    - name: calling child playbook
+      include_tasks: child1.yml

@@ -1,0 +1,5 @@
+---
+- name: edit the index.html file
+  copy:
+    content: "learn devops in Intelliq by Sai Krishna"
+    dest: /var/www/html/index.html

@@ -1,0 +1,16 @@
+---
+- name: install git based on linux flavour
+  hosts: ubuntu
+  become: true
+  tasks:
+    - name: install git on ubuntu servers
+      apt:
+        name: git
+        state: present
+        update_cache: yes
+    - name: install git on redhat servers
+      yum:
+        name: git
+        state: present
+        update_cache: no
+...

@@ -1,0 +1,21 @@
+---
+- name: install git based on OS flavour
+  hosts: all
+  tasks:
+    - block:
+      - name: install git using apt command
+        apt:
+          name: git
+          state: present
+          update_cache: no
+      rescue:
+        - name: install git using yum command
+          yum:
+            name: git
+            state: present
+            update_cache: no
+      always:
+        - name: print success msg
+          debug:
+            msg: "git installation Successful"
+...
